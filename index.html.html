@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="QATHEM — Qatari Royal Fashion House. Where Heritage Meets the World.">
+<title>QATHEM | قاثم</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D49A;
+  --gold-dark: #8B6914;
+  --burgundy: #6B1F2A;
+  --black: #0A0907;
+  --ivory: #F5F0E8;
+  --sand: #D4C9B0;
+  --dark: #111008;
+  --card: #1A1710;
+  --rose: #B5836A;
+  --transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--ivory);overflow-x:hidden;}
+[dir="rtl"] body{font-family:'Noto Naskh Arabic',serif;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;transition:opacity 0.8s;}
+#loader.hide{opacity:0;pointer-events:none;}
+.loader-name{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);letter-spacing:8px;animation:pulse 1.5s ease-in-out infinite;}
+.loader-bar{width:120px;height:1px;background:rgba(201,168,76,0.2);position:relative;overflow:hidden;}
+.loader-bar::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--gold);animation:load 1.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+@keyframes load{0%{left:-100%;}100%{left:100%;}}
+
+/* ── PATTERN ── */
+.pat{background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.06'%3E%3Cpath d='M30 30c0-8.284 6.716-15 15-15s15 6.716 15 15-6.716 15-15 15-15-6.716-15-15zm0 0c0 8.284-6.716 15-15 15S0 38.284 0 30s6.716-15 15-15 15 6.716 15 15zM30 0c8.284 0 15 6.716 15 15S38.284 30 30 30 15 23.284 15 15 21.716 0 30 0zm0 60c-8.284 0-15-6.716-15-15s6.716-15 15-15 15 6.716 15 15-6.716 15-15 15z'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(10,9,7,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.15);transition:var(--transition);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);letter-spacing:4px;cursor:pointer;text-decoration:none;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--ivory);text-decoration:none;font-size:0.68rem;letter-spacing:2.5px;text-transform:uppercase;opacity:0.7;transition:var(--transition);cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);opacity:1;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.lang-btn{background:none;border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.65rem;letter-spacing:2px;padding:5px 12px;cursor:pointer;font-family:'Montserrat',sans-serif;transition:var(--transition);}
+.lang-btn:hover{background:var(--gold);color:var(--black);}
+.cart-btn{background:none;border:none;color:var(--ivory);font-size:1.1rem;cursor:pointer;transition:var(--transition);position:relative;}
+.cart-btn:hover{color:var(--gold);}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--black);font-size:0.55rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:1px;background:var(--ivory);transition:var(--transition);}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(10,9,7,0.98);z-index:999;padding:2rem 5%;border-bottom:1px solid rgba(201,168,76,0.15);}
+.mobile-menu.open{display:block;}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.5rem;}
+.mobile-menu ul a{color:var(--ivory);text-decoration:none;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;opacity:0.7;}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── DIVIDER ── */
+.gold-line{width:60px;height:1px;background:var(--gold);margin:1.2rem 0;}
+.gold-line.center{margin:1.2rem auto;}
+.section-label{font-size:0.62rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:600;line-height:1.1;margin-bottom:0.5rem;}
+.section-title-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;color:var(--gold);display:block;margin-bottom:1.5rem;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.on{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════ */
+#page-home{}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:var(--black);overflow:hidden;}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(107,31,42,0.35) 0%,rgba(10,9,7,0.95) 65%);z-index:1;}
+.hero-pat{position:absolute;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-13.807 11.193-25 25-25s25 11.193 25 25-11.193 25-25 25-25-11.193-25-25zm0 0c0 13.807-11.193 25-25 25S0 63.807 0 50s11.193-25 25-25 25 11.193 25 25zM50 0c13.807 0 25 11.193 25 25S63.807 50 50 50 25 38.807 25 25 36.193 0 50 0zm0 100c-13.807 0-25-11.193-25-25s11.193-25 25-25 25 11.193 25 25-11.193 25-25 25z'/%3E%3C/g%3E%3C/svg%3E");animation:patmove 25s linear infinite;}
+@keyframes patmove{from{background-position:0 0;}to{background-position:100px 100px;}}
+.hero-content{position:relative;z-index:2;max-width:860px;padding:2rem;animation:heroIn 1.4s ease forwards;}
+@keyframes heroIn{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:none;}}
+.hero-eyebrow{font-size:0.62rem;letter-spacing:7px;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;opacity:0.8;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(5rem,12vw,10rem);font-weight:700;color:var(--ivory);line-height:0.9;letter-spacing:-3px;margin-bottom:1rem;}
+.hero-name span{color:var(--gold);}
+.hero-arabic{font-family:'Noto Naskh Arabic',serif;font-size:2rem;color:var(--gold-light);margin-bottom:0.5rem;opacity:0.7;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--sand);font-style:italic;margin-bottom:0.4rem;}
+.hero-tagline-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;color:rgba(201,168,76,0.7);margin-bottom:2.5rem;}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;padding:14px 40px;border:1px solid var(--gold);color:var(--gold);font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;cursor:pointer;background:transparent;font-family:'Montserrat',sans-serif;transition:var(--transition);text-decoration:none;}
+.hero-cta:hover{background:var(--gold);color:var(--black);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;animation:scrollbob 2s ease-in-out infinite;}
+@keyframes scrollbob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+.hero-scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);}
+.hero-scroll-text{font-size:0.55rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+
+/* COLLECTIONS GRID */
+.collections{padding:100px 5%;}
+.collections-header{text-align:center;margin-bottom:4rem;}
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:1300px;margin:0 auto;}
+.coll-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:2/3;}
+.coll-card:first-child{grid-row:span 2;aspect-ratio:auto;}
+.coll-bg{position:absolute;inset:0;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);}
+.coll-card:hover .coll-bg{transform:scale(1.06);}
+.bg-int{background:linear-gradient(160deg,#0d1520 0%,#1a2535 50%,#0a0907 100%);}
+.bg-qat{background:linear-gradient(160deg,#1a1508 0%,#2d2510 50%,#0a0907 100%);}
+.bg-wom{background:linear-gradient(160deg,#1a0f0d 0%,#2d1510 50%,#0a0907 100%);}
+.coll-pattern{position:absolute;inset:0;opacity:0.15;}
+.coll-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,7,0.9) 0%,rgba(10,9,7,0.2) 60%,transparent 100%);transition:var(--transition);}
+.coll-card:hover .coll-overlay{background:linear-gradient(to top,rgba(10,9,7,0.95) 0%,rgba(10,9,7,0.4) 60%,rgba(201,168,76,0.08) 100%);}
+.coll-number{position:absolute;top:1.5rem;left:1.5rem;font-size:0.55rem;letter-spacing:4px;color:rgba(201,168,76,0.5);text-transform:uppercase;}
+.coll-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;opacity:0.15;transition:var(--transition);}
+.coll-card:hover .coll-icon{opacity:0.25;transform:translate(-50%,-50%) scale(1.1);}
+.coll-info{position:absolute;bottom:0;left:0;right:0;padding:2rem;}
+.coll-info-label{font-size:0.58rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;opacity:0.8;}
+.coll-info-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--ivory);margin-bottom:0.3rem;}
+.coll-info-ar{font-family:'Noto Naskh Arabic',serif;font-size:0.9rem;color:var(--gold);display:block;margin-bottom:1rem;}
+.coll-info-desc{font-size:0.72rem;color:var(--sand);opacity:0;transform:translateY(10px);transition:var(--transition);line-height:1.6;}
+.coll-card:hover .coll-info-desc{opacity:1;transform:none;}
+.coll-enter{display:inline-flex;align-items:center;gap:8px;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:1rem;opacity:0;transform:translateY(8px);transition:var(--transition);}
+.coll-card:hover .coll-enter{opacity:1;transform:none;}
+.coll-enter-arrow{transition:transform 0.3s;}
+.coll-card:hover .coll-enter-arrow{transform:translateX(4px);}
+
+/* STORY STRIP */
+.story-strip{background:var(--card);border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);padding:80px 5%;}
+.story-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.story-img{aspect-ratio:3/4;background:linear-gradient(135deg,var(--burgundy),var(--black));border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;position:relative;overflow:hidden;}
+.story-img::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.07'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");}
+.story-img-icon{font-size:4rem;opacity:0.2;position:relative;z-index:1;}
+.story-img-lbl{font-size:0.6rem;letter-spacing:3px;color:rgba(201,168,76,0.4);text-transform:uppercase;position:relative;z-index:1;}
+.story-text p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--sand);margin-bottom:1rem;}
+.insta-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:3px;transition:var(--transition);margin-top:0.5rem;}
+.insta-link:hover{border-color:var(--gold);}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--gold);padding:14px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:2rem;animation:marquee 18s linear infinite;width:max-content;white-space:nowrap;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--black);font-weight:500;display:inline-flex;align-items:center;gap:1.5rem;}
+.marquee-sep{opacity:0.3;}
+
+/* ═══════════════════════════════════
+   COLLECTION PAGES (shared)
+═══════════════════════════════════ */
+.coll-page-hero{height:65vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:4rem 5%;}
+.coll-page-bg{position:absolute;inset:0;}
+.cph-int{background:linear-gradient(135deg,#0d1520 0%,#1a2535 60%,#0a1a2e 100%);}
+.cph-qat{background:linear-gradient(135deg,#1a1508 0%,#2d2510 60%,#3d3018 100%);}
+.cph-wom{background:linear-gradient(135deg,#1a0f0d 0%,#2d1510 60%,#3d1a12 100%);}
+.coll-page-pat{position:absolute;inset:0;opacity:0.12;}
+.coll-page-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,7,1) 0%,rgba(10,9,7,0.3) 80%,transparent 100%);}
+.coll-page-hero-content{position:relative;z-index:2;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,0.7);cursor:pointer;background:none;border:none;font-family:'Montserrat',sans-serif;margin-bottom:2rem;transition:var(--transition);padding:0;}
+.back-btn:hover{color:var(--gold);}
+.coll-page-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;color:var(--ivory);line-height:0.95;margin-bottom:0.5rem;}
+.coll-page-title span{color:var(--gold);}
+.coll-page-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.3rem;color:var(--gold);display:block;margin-bottom:1rem;}
+.coll-page-sub{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--sand);font-style:italic;max-width:500px;}
+
+/* PRODUCTS */
+.products-section{padding:80px 5%;}
+.products-section-inner{max-width:1300px;margin:0 auto;}
+.products-filter{display:flex;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;}
+.filter-btn{background:none;border:1px solid rgba(201,168,76,0.2);color:rgba(245,240,232,0.6);font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;cursor:pointer;font-family:'Montserrat',sans-serif;transition:var(--transition);}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);color:var(--gold);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;}
+.product-card{background:var(--card);cursor:pointer;position:relative;overflow:hidden;transition:var(--transition);}
+.product-card:hover{transform:translateY(-3px);}
+.product-thumb{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;position:relative;overflow:hidden;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);}
+.product-card:hover .product-thumb{transform:scale(1.04);}
+.pt-1{background:linear-gradient(160deg,#0d1520,#1a2535);}
+.pt-2{background:linear-gradient(160deg,#141008,#261e0f);}
+.pt-3{background:linear-gradient(160deg,#100808,#201010);}
+.pt-4{background:linear-gradient(160deg,#080d14,#0f1a26);}
+.pt-5{background:linear-gradient(160deg,#0e1408,#1a2410);}
+.pt-6{background:linear-gradient(160deg,#140e08,#241808);}
+.pt-7{background:linear-gradient(160deg,#0a0a14,#14142a);}
+.pt-8{background:linear-gradient(160deg,#100808,#1e0e0e);}
+.pt-9{background:linear-gradient(160deg,#0e0814,#1c1028);}
+.pt-icon{font-size:4rem;opacity:0.18;transition:var(--transition);}
+.product-card:hover .pt-icon{opacity:0.28;}
+.pt-lbl{font-size:0.55rem;letter-spacing:2px;color:rgba(201,168,76,0.35);text-transform:uppercase;}
+.product-hover-overlay{position:absolute;inset:0;background:rgba(201,168,76,0.06);opacity:0;transition:var(--transition);display:flex;align-items:center;justify-content:center;}
+.product-card:hover .product-hover-overlay{opacity:1;}
+.view-item-btn{padding:10px 24px;border:1px solid var(--gold);color:var(--gold);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;background:rgba(10,9,7,0.85);cursor:pointer;font-family:'Montserrat',sans-serif;transition:var(--transition);}
+.view-item-btn:hover{background:var(--gold);color:var(--black);}
+.product-info{padding:1.2rem 1.2rem 1.4rem;}
+.product-name{font-family:'Playfair Display',serif;font-size:0.95rem;margin-bottom:0.2rem;}
+.product-name-ar{font-family:'Noto Naskh Arabic',serif;font-size:0.82rem;color:var(--gold);display:block;margin-bottom:0.4rem;}
+.product-desc{font-size:0.7rem;color:rgba(245,240,232,0.45);line-height:1.6;}
+.product-price{font-size:0.8rem;color:var(--gold);margin-top:0.6rem;font-weight:500;letter-spacing:1px;}
+.product-badge{position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--black);font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-weight:600;}
+
+/* ── PRODUCT MODAL ── */
+#modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:5000;display:none;align-items:center;justify-content:center;padding:2rem;}
+#modal-overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid rgba(201,168,76,0.2);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;}
+.modal-img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;font-size:6rem;position:relative;}
+.modal-img-lbl{font-size:0.6rem;letter-spacing:3px;color:rgba(201,168,76,0.4);text-transform:uppercase;}
+.modal-body{padding:2.5rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);width:34px;height:34px;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;z-index:10;transition:var(--transition);}
+.modal-close:hover{background:var(--burgundy);border-color:var(--burgundy);}
+.modal-collection{font-size:0.58rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.3rem;}
+.modal-title-ar{font-family:'Noto Naskh Arabic',serif;font-size:1rem;color:var(--gold);display:block;margin-bottom:1rem;}
+.modal-desc{font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.8;color:var(--sand);margin-bottom:1.5rem;}
+.modal-details{border-top:1px solid rgba(201,168,76,0.1);padding-top:1.2rem;margin-bottom:1.5rem;}
+.modal-detail-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.75rem;}
+.modal-detail-label{color:rgba(245,240,232,0.4);letter-spacing:1px;}
+.modal-detail-val{color:var(--ivory);}
+.modal-price{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:1.5rem;}
+.modal-actions{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.modal-add-btn{flex:1;padding:12px;background:var(--gold);color:var(--black);border:none;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;transition:var(--transition);}
+.modal-add-btn:hover{opacity:0.85;}
+.modal-wish-btn{padding:12px 16px;background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:1rem;cursor:pointer;transition:var(--transition);}
+.modal-wish-btn:hover{background:rgba(201,168,76,0.1);}
+.modal-contact-btn{width:100%;padding:11px;background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;transition:var(--transition);margin-top:0.5rem;}
+.modal-contact-btn:hover{background:rgba(201,168,76,0.08);}
+
+/* SIZES */
+.size-label{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:0.6rem;}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.size-opt{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,168,76,0.2);font-size:0.7rem;cursor:pointer;transition:var(--transition);}
+.size-opt:hover,.size-opt.sel{border-color:var(--gold);color:var(--gold);}
+
+/* ═══════════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════════ */
+.about-hero{height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.about-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--burgundy) 0%,var(--black) 100%);}
+.about-hero-pat{position:absolute;inset:0;}
+.about-hero-overlay{position:absolute;inset:0;background:rgba(10,9,7,0.6);}
+.about-hero-content{position:relative;z-index:2;}
+.about-body{padding:80px 5%;max-width:900px;margin:0 auto;}
+.about-section{margin-bottom:4rem;}
+.about-section h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:1rem;color:var(--ivory);}
+.about-section p{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.9;color:var(--sand);margin-bottom:1rem;}
+.about-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;}
+.value-card{padding:1.5rem;border:1px solid rgba(201,168,76,0.15);transition:var(--transition);}
+.value-card:hover{border-color:rgba(201,168,76,0.4);}
+.value-icon{font-size:1.5rem;margin-bottom:0.8rem;}
+.value-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);margin-bottom:0.4rem;}
+.value-desc{font-size:0.75rem;color:var(--sand);line-height:1.6;}
+
+/* ═══════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════ */
+.contact-body{padding:80px 5%;max-width:1000px;margin:0 auto;}
+.contact-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.5rem;}
+.contact-info p{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--sand);line-height:1.8;margin-bottom:2rem;}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(201,168,76,0.1);}
+.contact-item-icon{font-size:1.2rem;width:40px;flex-shrink:0;}
+.contact-item-label{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.contact-item-val{font-size:0.85rem;color:var(--sand);}
+.contact-item-val a{color:var(--sand);text-decoration:none;transition:var(--transition);}
+.contact-item-val a:hover{color:var(--gold);}
+.contact-form{background:var(--card);border:1px solid rgba(201,168,76,0.12);padding:2rem;}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;color:var(--gold);}
+.form-field{margin-bottom:1rem;}
+.form-field label{display:block;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:6px;}
+.form-field input,.form-field textarea,.form-field select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);color:var(--ivory);padding:10px 14px;font-size:0.82rem;font-family:'Montserrat',sans-serif;outline:none;transition:var(--transition);}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--gold);}
+.form-field select option{background:var(--card);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-submit{width:100%;padding:13px;background:var(--gold);color:var(--black);border:none;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;transition:var(--transition);margin-top:0.5rem;}
+.form-submit:hover{opacity:0.85;}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer{background:#06050400;border-top:1px solid rgba(201,168,76,0.15);padding:4rem 5% 2rem;}
+.footer-inner{max-width:1300px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(201,168,76,0.1);}
+.footer-brand{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);letter-spacing:4px;margin-bottom:0.8rem;}
+.footer-tagline{font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:rgba(245,240,232,0.4);line-height:1.7;margin-bottom:1.2rem;}
+.footer-socials{display:flex;gap:10px;}
+.soc{width:36px;height:36px;border:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;font-size:0.7rem;transition:var(--transition);}
+.soc:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.footer-col h5{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:0.6rem;}
+.footer-col ul li a{font-size:0.78rem;color:rgba(245,240,232,0.4);text-decoration:none;cursor:pointer;transition:var(--transition);}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.68rem;color:rgba(245,240,232,0.25);}
+.footer-bottom strong{color:var(--gold);}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media(max-width:1024px){
+  .coll-grid{grid-template-columns:1fr 1fr;}
+  .coll-card:first-child{grid-row:auto;grid-column:span 2;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .coll-grid{grid-template-columns:1fr;}
+  .coll-card:first-child{grid-column:auto;}
+  .modal{grid-template-columns:1fr;}
+  .modal-img{aspect-ratio:4/3;}
+  .story-inner{grid-template-columns:1fr;}
+  .contact-grid-2{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .hero-name{font-size:4rem;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--black);padding:12px 28px;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;z-index:9999;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">QATHEM</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">Added to cart ✦</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="goPage('home')">QATHEM</a>
+  <ul class="nav-links">
+    <li><a onclick="goPage('home')" data-page="home" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="goPage('international')" data-page="international" id="nav-international">International</a></li>
+    <li><a onclick="goPage('qatari')" data-page="qatari" id="nav-qatari">Qatari Heritage</a></li>
+    <li><a onclick="goPage('women')" data-page="women" id="nav-women">Women &amp; Abaya</a></li>
+    <li><a onclick="goPage('about')" data-page="about" id="nav-about">About</a></li>
+    <li><a onclick="goPage('contact')" data-page="contact" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()" id="langbtn">عربي</button>
+    <button class="cart-btn" onclick="goPage('contact')" title="Contact to Order">🛍<span class="cart-count" id="cart-count">0</span></button>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a onclick="goPage('home');toggleMobile()" id="mob-home">Home</a></li>
+    <li><a onclick="goPage('international');toggleMobile()" id="mob-int">International Collection</a></li>
+    <li><a onclick="goPage('qatari');toggleMobile()" id="mob-qat">Qatari Heritage</a></li>
+    <li><a onclick="goPage('women');toggleMobile()" id="mob-wom">Women &amp; Abaya</a></li>
+    <li><a onclick="goPage('about');toggleMobile()" id="mob-about">About QATHEM</a></li>
+    <li><a onclick="goPage('contact');toggleMobile()" id="mob-contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-pat"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow-el">Doha · Qatar · Est. 2024</p>
+      <h1 class="hero-name">QA<span>THEM</span></h1>
+      <p class="hero-arabic">قاثم</p>
+      <div class="gold-line center"></div>
+      <p class="hero-tagline" id="hero-tagline-el">Where Heritage Meets the World</p>
+      <p class="hero-tagline-ar">حيث يلتقي الإرث بالعالم</p>
+      <button class="hero-cta" onclick="goPage('international')" id="hero-cta-el">Explore Collections ›</button>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-text" id="hero-scroll-el">Scroll</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS GRID -->
+  <section class="collections pat">
+    <div class="collections-header reveal">
+      <p class="section-label" id="home-coll-label-el">Our Collections</p>
+      <h2 class="section-title" id="home-coll-title-el">Three Worlds.<br><em style="color:var(--gold)">One House.</em></h2>
+    </div>
+    <div class="coll-grid">
+      <!-- International -->
+      <div class="coll-card reveal" onclick="goPage('international')">
+        <div class="coll-bg bg-int"></div>
+        <div class="coll-pattern pat"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-icon">🧥</div>
+        <span class="coll-number" id="coll-num-1-el">Collection 01</span>
+        <div class="coll-info">
+          <p class="coll-info-label" id="coll1-label-el">International</p>
+          <h3 class="coll-info-title" id="coll1-title-el">Global Cuts.<br>Arab Soul.</h3>
+          <span class="coll-info-ar">قصات عالمية بروح عربية</span>
+          <p class="coll-info-desc" id="coll1-desc-el">Refined international fashion — shirts, suits and tailored pieces elevated with Arabic calligraphy and Islamic geometric prints.</p>
+          <span class="coll-enter" id="coll1-enter-el">Enter Collection ›</span>
+        </div>
+      </div>
+      <!-- Qatari -->
+      <div class="coll-card reveal" onclick="goPage('qatari')">
+        <div class="coll-bg bg-qat"></div>
+        <div class="coll-pattern pat"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-icon">👘</div>
+        <span class="coll-number" id="coll-num-2-el">Collection 02</span>
+        <div class="coll-info">
+          <p class="coll-info-label" id="coll2-label-el">Qatari Heritage</p>
+          <h3 class="coll-info-title" id="coll2-title-el">The Pride<br>of Qatar.</h3>
+          <span class="coll-info-ar">فخر قطر</span>
+          <p class="coll-info-desc" id="coll2-desc-el">Thobe, Ghutra, Agal &amp; Bisht — traditional Qatari garments crafted with exceptional precision.</p>
+          <span class="coll-enter" id="coll2-enter-el">Enter Collection ›</span>
+        </div>
+      </div>
+      <!-- Women -->
+      <div class="coll-card reveal" onclick="goPage('women')">
+        <div class="coll-bg bg-wom"></div>
+        <div class="coll-pattern pat"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-icon">🖤</div>
+        <span class="coll-number" id="coll-num-3-el">Collection 03</span>
+        <div class="coll-info">
+          <p class="coll-info-label" id="coll3-label-el">Women &amp; Abaya</p>
+          <h3 class="coll-info-title" id="coll3-title-el">Elegance<br>Redefined.</h3>
+          <span class="coll-info-ar">أناقة بلا حدود</span>
+          <p class="coll-info-desc" id="coll3-desc-el">Modern abayas, modest fashion and Arab-fusion occasion wear for the global Qatari woman.</p>
+          <span class="coll-enter" id="coll3-enter-el">Enter Collection ›</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY STRIP -->
+  <div class="story-strip">
+    <div class="story-inner">
+      <div class="story-img reveal">
+        <span class="story-img-icon">🏛</span>
+        <span class="story-img-lbl" id="story-img-lbl-el">Brand Editorial</span>
+      </div>
+      <div class="reveal">
+        <p class="section-label" id="story-label-el">Our Story</p>
+        <h2 class="section-title" id="story-title-el">Rooted in Qatar.<br>Dressed for the World.</h2>
+        <div class="gold-line"></div>
+        <p id="story-p-el" style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.9;color:var(--sand);margin-bottom:1rem;">QATHEM was born from a vision: that Qatari identity is not confined to tradition — it is a living, evolving force that speaks to the world. We weave the precision of Islamic art, the regal fabric of the Bisht, and the elegance of the Ghutra into silhouettes that walk the streets of Paris, Tokyo, and New York.</p>
+        <a class="insta-link" href="https://www.instagram.com/makimart.21/" target="_blank" rel="noopener" id="story-insta-el">📷 @makimart.21 — Follow on Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item"><span id="marq-1-a">New Arrivals</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-2-a">Thobe Collection 2025</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-3-a">Ramadan Edition</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-4-a">Arab Print Shirts &amp; Suits</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-5-a">Free Shipping Qatar</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-6-a">Bisht — Limited Edition</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-1-b">New Arrivals</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-2-b">Thobe Collection 2025</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-3-b">Ramadan Edition</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-4-b">Arab Print Shirts &amp; Suits</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-5-b">Free Shipping Qatar</span> <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item"><span id="marq-6-b">Bisht — Limited Edition</span> <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+</div><!-- end home -->
+
+<!-- ══════════ INTERNATIONAL PAGE ══════════ -->
+<div class="page" id="page-international">
+  <div class="coll-page-hero">
+    <div class="coll-page-bg cph-int"></div>
+    <div class="coll-page-pat pat"></div>
+    <div class="coll-page-overlay"></div>
+    <div class="coll-page-hero-content">
+      <button class="back-btn" onclick="goPage('home')" id="int-back-el">← Back to Home</button>
+      <p class="section-label" id="int-coll-lbl-el">Collection 01</p>
+      <h1 class="coll-page-title"><span id="int-title-1-el">Global Cuts.</span><br><span style="color:var(--gold)" id="int-title-2-el">Arab Soul.</span></h1>
+      <span class="coll-page-ar">قصات عالمية بروح عربية</span>
+      <p class="coll-page-sub" id="int-sub-el">Refined international fashion — tailored shirts, luxury coats and suits elevated with Arabic calligraphy and Islamic geometric art.</p>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="products-section-inner">
+      <div class="products-filter">
+        <button class="filter-btn active" onclick="filterProd(this,'all')" id="int-f-all-el">All</button>
+        <button class="filter-btn" onclick="filterProd(this,'shirts')" id="int-f-shirts-el">Shirts</button>
+        <button class="filter-btn" onclick="filterProd(this,'jackets')" id="int-f-jackets-el">Jackets &amp; Coats</button>
+        <button class="filter-btn" onclick="filterProd(this,'trousers')" id="int-f-trousers-el">Trousers</button>
+        <button class="filter-btn" onclick="filterProd(this,'suits')" id="int-f-suits-el">Suits</button>
+      </div>
+      <div class="products-grid" id="grid-international"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ QATARI PAGE ══════════ -->
+<div class="page" id="page-qatari">
+  <div class="coll-page-hero">
+    <div class="coll-page-bg cph-qat"></div>
+    <div class="coll-page-pat pat"></div>
+    <div class="coll-page-overlay"></div>
+    <div class="coll-page-hero-content">
+      <button class="back-btn" onclick="goPage('home')" id="qat-back-el">← Back to Home</button>
+      <p class="section-label" id="qat-coll-lbl-el">Collection 02</p>
+      <h1 class="coll-page-title"><span id="qat-title-1-el">The Pride</span><br><span style="color:var(--gold)" id="qat-title-2-el">of Qatar.</span></h1>
+      <span class="coll-page-ar">فخر قطر</span>
+      <p class="coll-page-sub" id="qat-sub-el">Traditional Qatari garments — Thobe, Ghutra, Agal, Bisht — crafted with the finest fabrics and contemporary tailoring precision.</p>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="products-section-inner">
+      <div class="products-filter">
+        <button class="filter-btn active" onclick="filterProd(this,'all')" id="qat-f-all-el">All</button>
+        <button class="filter-btn" onclick="filterProd(this,'thobe')" id="qat-f-thobe-el">Thobe</button>
+        <button class="filter-btn" onclick="filterProd(this,'ghutra')" id="qat-f-ghutra-el">Ghutra</button>
+        <button class="filter-btn" onclick="filterProd(this,'bisht')" id="qat-f-bisht-el">Bisht</button>
+        <button class="filter-btn" onclick="filterProd(this,'accessories')" id="qat-f-acc-el">Accessories</button>
+      </div>
+      <div class="products-grid" id="grid-qatari"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ WOMEN PAGE ══════════ -->
+<div class="page" id="page-women">
+  <div class="coll-page-hero">
+    <div class="coll-page-bg cph-wom"></div>
+    <div class="coll-page-pat pat"></div>
+    <div class="coll-page-overlay"></div>
+    <div class="coll-page-hero-content">
+      <button class="back-btn" onclick="goPage('home')" id="wom-back-el">← Back to Home</button>
+      <p class="section-label" id="wom-coll-lbl-el">Collection 03</p>
+      <h1 class="coll-page-title"><span id="wom-title-1-el">Elegance</span><br><span style="color:var(--gold)" id="wom-title-2-el">Redefined.</span></h1>
+      <span class="coll-page-ar">أناقة بلا حدود</span>
+      <p class="coll-page-sub" id="wom-sub-el">Modern abayas, modest fashion and Arab-fusion occasion wear designed for the world-traveling Qatari woman.</p>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="products-section-inner">
+      <div class="products-filter">
+        <button class="filter-btn active" onclick="filterProd(this,'all')" id="wom-f-all-el">All</button>
+        <button class="filter-btn" onclick="filterProd(this,'abaya')" id="wom-f-abaya-el">Abaya</button>
+        <button class="filter-btn" onclick="filterProd(this,'modest')" id="wom-f-modest-el">Modest Wear</button>
+        <button class="filter-btn" onclick="filterProd(this,'occasion')" id="wom-f-occasion-el">Occasion Wear</button>
+        <button class="filter-btn" onclick="filterProd(this,'accessories')" id="wom-f-acc-el">Accessories</button>
+      </div>
+      <div class="products-grid" id="grid-women"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ ABOUT PAGE ══════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-pat pat"></div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content" style="position:relative;z-index:2;text-align:center;padding:2rem;">
+      <button class="back-btn" onclick="goPage('home')" id="about-back-el" style="justify-content:center;display:flex;margin:0 auto 1.5rem;">← Back to Home</button>
+      <p class="section-label" id="about-lbl-el">About</p>
+      <h1 class="section-title">QATHEM<br><em style="color:var(--gold);font-style:italic;">قاثم</em></h1>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-section reveal">
+      <h3 id="about-h1-el">A Royal Fashion House Born in Doha</h3>
+      <p id="about-p1-el">QATHEM is not just a clothing brand — it is a cultural declaration. Founded in Doha, Qatar, with a singular mission: to celebrate the richness of Gulf identity while fearlessly engaging the global fashion conversation.</p>
+      <p id="about-p2-el">The name QATHEM — قاثم — carries the weight of ancient Arabian nobility. It is rare, powerful, and entirely our own. Like the brand it names, it stands apart.</p>
+    </div>
+    <div class="about-section reveal">
+      <h3 id="about-h2-el">The Vision</h3>
+      <p id="about-p3-el">We believe culture is the most powerful fabric of all. Every stitch we make is a bridge — between past and present, between East and West, between pride in heritage and ambition for the future. QATHEM is fashion for those who know exactly who they are and are bold about where they're going.</p>
+      <p id="about-p4-el">From the geometric precision of Islamic art to the regal drape of the Bisht, from the elegance of the Ghutra to the global streets of Paris and Tokyo — QATHEM weaves these worlds together.</p>
+    </div>
+    <div class="about-section reveal">
+      <h3 id="about-h3-el">Our Values</h3>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">👑</div>
+          <div class="value-title" id="val1-title-el">Heritage</div>
+          <div class="value-desc" id="val1-desc-el">Deep respect for Qatari and Gulf Arab traditions, expressed in every thread.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <div class="value-title" id="val2-title-el">Global Vision</div>
+          <div class="value-desc" id="val2-desc-el">Designs that speak to the world without losing their roots.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✦</div>
+          <div class="value-title" id="val3-title-el">Excellence</div>
+          <div class="value-desc" id="val3-desc-el">Uncompromising quality in fabric, craft, and detail.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🕌</div>
+          <div class="value-title" id="val4-title-el">Identity</div>
+          <div class="value-desc" id="val4-desc-el">Proudly Qatari. Powerfully original. Always authentic.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-section reveal" style="text-align:center;border-top:1px solid rgba(201,168,76,0.1);padding-top:3rem;">
+      <p id="about-insta-p-el" style="margin-bottom:1.5rem;">Follow our journey on Instagram</p>
+      <a class="insta-link" href="https://www.instagram.com/makimart.21/" target="_blank" rel="noopener" style="justify-content:center;display:inline-flex;">📷 @makimart.21</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div class="page" id="page-contact">
+  <div class="about-hero" style="height:40vh;">
+    <div class="about-hero-bg" style="background:linear-gradient(135deg,#0d1520,#0a0907);"></div>
+    <div class="about-hero-pat pat"></div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content" style="position:relative;z-index:2;text-align:center;padding:2rem;">
+      <button class="back-btn" onclick="goPage('home')" id="contact-back-el" style="justify-content:center;display:flex;margin:0 auto 1.5rem;">← Back to Home</button>
+      <p class="section-label" id="contact-lbl-el">Get In Touch</p>
+      <h1 class="section-title" id="contact-title-el">Contact <em style="color:var(--gold);font-style:italic;">QATHEM</em></h1>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-grid-2">
+      <div class="contact-info reveal">
+        <h3 id="contact-h3-el">Let's Connect</h3>
+        <p id="contact-p-el">Whether you're looking to place an order, enquire about a custom piece, or explore a collaboration — we would love to hear from you.</p>
+        <div class="contact-item">
+          <span class="contact-item-icon">📷</span>
+          <div>
+            <div class="contact-item-label" id="ci-insta-lbl-el">Instagram</div>
+            <div class="contact-item-val"><a href="https://www.instagram.com/makimart.21/" target="_blank">@makimart.21</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">💬</span>
+          <div>
+            <div class="contact-item-label" id="ci-wa-lbl-el">WhatsApp</div>
+            <div class="contact-item-val"><a href="#" id="ci-wa-val-el">+974 — Available on request</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div>
+            <div class="contact-item-label" id="ci-email-lbl-el">Email</div>
+            <div class="contact-item-val"><a href="mailto:info@qathem.com">info@qathem.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label" id="ci-loc-lbl-el">Location</div>
+            <div class="contact-item-val" id="ci-loc-val-el">Doha, Qatar</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🌐</span>
+          <div>
+            <div class="contact-item-label" id="ci-web-lbl-el">Website</div>
+            <div class="contact-item-val"><a href="#">www.qathem.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3 id="form-h3-el">Send a Message</h3>
+        <div class="form-field">
+          <label id="form-name-lbl-el">Your Name</label>
+          <input type="text" id="form-name-inp-el" placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label id="form-contact-lbl-el">Email or WhatsApp</label>
+          <input type="text" id="form-contact-inp-el" placeholder="Email or phone number">
+        </div>
+        <div class="form-field">
+          <label id="form-type-lbl-el">Enquiry Type</label>
+          <select id="form-select-el">
+            <option>Order Enquiry</option>
+            <option>Custom Piece</option>
+            <option>Wholesale</option>
+            <option>Collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label id="form-msg-lbl-el">Message</label>
+          <textarea id="form-msg-ta-el" placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+        <button class="form-submit" id="form-submit-el" onclick="submitForm()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">QATHEM</div>
+        <p class="footer-tagline" id="footer-tagline-el">Where Heritage Meets the World.<br>حيث يلتقي الإرث بالعالم</p>
+        <div class="footer-socials">
+          <a class="soc" href="https://www.instagram.com/makimart.21/" target="_blank" title="Instagram">📷</a>
+          <a class="soc" href="#" title="TikTok">🎵</a>
+          <a class="soc" href="#" title="Snapchat">👻</a>
+          <a class="soc" href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 id="footer-coll-h-el">Collections</h5>
+        <ul>
+          <li><a onclick="goPage('international')" id="footer-int-el">International</a></li>
+          <li><a onclick="goPage('qatari')" id="footer-qat-el">Qatari Heritage</a></li>
+          <li><a onclick="goPage('women')" id="footer-wom-el">Women &amp; Abaya</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 id="footer-brand-h-el">Brand</h5>
+        <ul>
+          <li><a onclick="goPage('about')" id="footer-about-el">About QATHEM</a></li>
+          <li><a href="https://www.instagram.com/makimart.21/" target="_blank" id="footer-insta-el">Instagram</a></li>
+          <li><a onclick="goPage('contact')" id="footer-contact-el">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 id="footer-info-h-el">Info</h5>
+        <ul>
+          <li><a href="#" id="footer-privacy-el">Privacy Policy</a></li>
+          <li><a href="#" id="footer-shipping-el">Shipping Info</a></li>
+          <li><a href="#" id="footer-size-el">Size Guide</a></li>
+          <li><a href="#" id="footer-returns-el">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footer-copy-el">© 2025 QATHEM — قاثم. All rights reserved. Doha, Qatar.</span>
+      <span id="footer-slogan-el">Designed for the proud &amp; the bold.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-img" id="modal-img">
+      <span style="font-size:6rem;opacity:0.2;" id="modal-icon">👔</span>
+      <span class="modal-img-lbl" id="modal-img-lbl">Product Image</span>
+    </div>
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <p class="modal-collection" id="modal-collection">Collection</p>
+      <h2 class="modal-title" id="modal-title">Product Name</h2>
+      <span class="modal-title-ar" id="modal-title-ar">اسم المنتج</span>
+      <p class="modal-desc" id="modal-desc">Product description goes here.</p>
+      <div class="modal-details">
+        <div class="modal-detail-row"><span class="modal-detail-label">Material</span><span class="modal-detail-val" id="modal-material">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Origin</span><span class="modal-detail-val">Doha, Qatar</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Availability</span><span class="modal-detail-val" id="modal-avail">In Stock</span></div>
+      </div>
+      <p class="size-label" id="modal-size-lbl-el">Select Size</p>
+      <div class="sizes" id="modal-sizes"></div>
+      <div class="modal-price" id="modal-price">QAR —</div>
+      <div class="modal-actions">
+        <button class="modal-add-btn" id="modal-add-btn-el" onclick="addToCart()">Add to Cart</button>
+        <button class="modal-wish-btn" title="Wishlist">♡</button>
+      </div>
+      <button class="modal-contact-btn" id="modal-contact-btn-el" onclick="goPage('contact');closeModalDirect()">Enquire via WhatsApp / Email</button>
+    </div>
+  </div>
+</div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Doha, Qatar</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🌐</span>
+          <div>
+            <div class="contact-item-label">Website</div>
+            <div class="contact-item-val"><a href="#">www.qathem.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send a Message</h3>
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label>Email or WhatsApp</label>
+          <input type="text" placeholder="Email or phone number">
+        </div>
+        <div class="form-field">
+          <label>Enquiry Type</label>
+          <select>
+            <option>Order Enquiry</option>
+            <option>Custom Piece</option>
+            <option>Wholesale</option>
+            <option>Collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (shown on all pages) -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">QATHEM</div>
+        <p class="footer-tagline">Where Heritage Meets the World.<br>حيث يلتقي الإرث بالعالم</p>
+        <div class="footer-socials">
+          <a class="soc" href="https://www.instagram.com/makimart.21/" target="_blank" title="Instagram">📷</a>
+          <a class="soc" href="#" title="TikTok">🎵</a>
+          <a class="soc" href="#" title="Snapchat">👻</a>
+          <a class="soc" href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Collections</h5>
+        <ul>
+          <li><a onclick="goPage('international')">International</a></li>
+          <li><a onclick="goPage('qatari')">Qatari Heritage</a></li>
+          <li><a onclick="goPage('women')">Women & Abaya</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Brand</h5>
+        <ul>
+          <li><a onclick="goPage('about')">About QATHEM</a></li>
+          <li><a href="https://www.instagram.com/makimart.21/" target="_blank">Instagram</a></li>
+          <li><a onclick="goPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 QATHEM — قاثم. All rights reserved. Doha, Qatar.</span>
+      <span>Designed for the proud & the bold.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-img" id="modal-img">
+      <span style="font-size:6rem;opacity:0.2;" id="modal-icon">👔</span>
+      <span class="modal-img-lbl" id="modal-img-lbl">Product Image</span>
+    </div>
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <p class="modal-collection" id="modal-collection">Collection</p>
+      <h2 class="modal-title" id="modal-title">Product Name</h2>
+      <span class="modal-title-ar" id="modal-title-ar">اسم المنتج</span>
+      <p class="modal-desc" id="modal-desc">Product description goes here.</p>
+      <div class="modal-details">
+        <div class="modal-detail-row"><span class="modal-detail-label">Material</span><span class="modal-detail-val" id="modal-material">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Origin</span><span class="modal-detail-val">Doha, Qatar</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Availability</span><span class="modal-detail-val" id="modal-avail">In Stock</span></div>
+      </div>
+      <p class="size-label">Select Size</p>
+      <div class="sizes" id="modal-sizes"></div>
+      <div class="modal-price" id="modal-price">QAR —</div>
+      <div class="modal-actions">
+        <button class="modal-add-btn" onclick="addToCart()">Add to Cart</button>
+        <button class="modal-wish-btn" title="Wishlist">♡</button>
+      </div>
+      <button class="modal-contact-btn" onclick="goPage('contact');closeModalDirect()">Enquire via WhatsApp / Email</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const PRODUCTS = {
+  international: [
+    {id:'i1',name:'Calligraphy Dress Shirt',ar:'قميص الخط العربي',desc:'Crisp poplin dress shirt with hand-drawn Arabic calligraphy embroidered along the collar and cuffs. Slim-fit tailoring. Available in White, Ivory and Midnight Black.',material:'100% Egyptian Cotton Poplin',price:'QAR 420',icon:'👔',bg:'pt-1',badge:'New',sizes:['XS','S','M','L','XL','XXL'],cat:'shirts'},
+    {id:'i2',name:'Arabesque Linen Shirt',ar:'قميص الأرابيسك الكتاني',desc:'Relaxed open-collar linen shirt with a subtle Islamic geometric repeat print woven into the fabric. Refined casual elegance.',material:'Italian Linen Blend',price:'QAR 360',icon:'👔',bg:'pt-2',badge:'',sizes:['S','M','L','XL','XXL'],cat:'shirts'},
+    {id:'i3',name:'Doha Tailored Blazer',ar:'بليزر الدوحة',desc:'Structured single-breasted blazer in charcoal wool with "الدوحة" script embroidered on the inner lining and a gold Arabic monogram on the chest pocket.',material:'Italian Wool Blend',price:'QAR 1100',icon:'🧥',bg:'pt-3',badge:'Signature',sizes:['46','48','50','52','54'],cat:'jackets'},
+    {id:'i4',name:'Arab Motif Overcoat',ar:'معطف الزخارف العربية',desc:'Long luxurious overcoat in camel wool with Islamic geometric pattern embossed on the lapel and inner collar. A statement of power and heritage.',material:'Camel Wool / Cashmere Blend',price:'QAR 1800',icon:'🧥',bg:'pt-4',badge:'Luxury',sizes:['46','48','50','52','54'],cat:'jackets'},
+    {id:'i5',name:'Heritage Tailored Trousers',ar:'بنطلون الإرث',desc:'Sharply tailored trousers in off-white with a fine arabesque stripe pattern along the side seam. Clean, architectural, distinguished.',material:'Wool Crêpe',price:'QAR 480',icon:'🧣',bg:'pt-1',badge:'',sizes:['28','30','32','34','36','38'],cat:'trousers'},
+    {id:'i6',name:'Doha Formal Suit',ar:'بدلة الدوحة',desc:'Two-piece formal suit in deep navy with Arabic calligraphy lining and subtle gold thread detailing on the lapel. The QATHEM gentleman dressed for the world.',material:'Super 120s Wool',price:'QAR 2400',icon:'🤵',bg:'pt-2',badge:'Best Seller',sizes:['46','48','50','52','54'],cat:'suits'},
+    {id:'i7',name:'Arabesque Silk Shirt',ar:'قميص الحرير',desc:'Luxury silk shirt with an all-over arabesque tile print in muted gold on black. A refined evening statement.',material:'100% Mulberry Silk',price:'QAR 680',icon:'👔',bg:'pt-3',badge:'Limited',sizes:['S','M','L','XL'],cat:'shirts'},
+    {id:'i8',name:'Heritage Linen Suit',ar:'بدلة الكتان',desc:'Relaxed two-piece linen suit in sand/ivory with Islamic arch motifs embroidered on the pocket square and inner collar. Perfect for Gulf summers.',material:'Belgian Linen',price:'QAR 1950',icon:'🤵',bg:'pt-4',badge:'',sizes:['46','48','50','52','54'],cat:'suits'},
+  ],
+  qatari: [
+    {id:'q1',name:'The QATHEM Thobe',ar:'الثوب القطري',desc:'Premium Egyptian cotton thobe with fine gold-thread collar embroidery and a clean modern fit. The cornerstone of the QATHEM man. Available in White, Cream, and Charcoal.',material:'Egyptian Cotton 140s',price:'QAR 620',icon:'👘',bg:'pt-5',badge:'Signature',sizes:['46','48','50','52','54','56'],cat:'thobe'},
+    {id:'q2',name:'Luxury Ghutra — White',ar:'الغترة البيضاء',desc:'Premium woven ghutra in pure white with a silk-blend finish. Flowing, lightweight, and perfectly crisp.',material:'Silk-Cotton Blend',price:'QAR 220',icon:'🧕',bg:'pt-6',badge:'',sizes:['One Size'],cat:'ghutra'},
+    {id:'q3',name:'Classic Ghutra — Shemagh',ar:'الشماغ الأحمر',desc:'Iconic red and white checked shemagh ghutra in premium merino wool. Rich texture, authentic Qatari character.',material:'Merino Wool',price:'QAR 250',icon:'🧣',bg:'pt-5',badge:'',sizes:['One Size'],cat:'ghutra'},
+    {id:'q4',name:'Gold Agal',ar:'العقال الذهبي',desc:'Handcrafted double-rope agal with gold-threaded detailing. A crown for the modern Qatari gentleman. Lightweight yet structured.',material:'Wool / Gold Thread',price:'QAR 180',icon:'⭕',bg:'pt-6',badge:'',sizes:['One Size'],cat:'accessories'},
+    {id:'q5',name:'Royal Bisht — Black & Gold',ar:'البشت الذهبي',desc:'Ceremonial bisht in black with an intricate gold zari border embroidery. For weddings, graduations, and formal occasions. A garment of prestige.',material:'Fine Wool / Zari Gold',price:'QAR 1800',icon:'🥋',bg:'pt-5',badge:'Prestige',sizes:['46','48','50','52','54','56'],cat:'bisht'},
+    {id:'q6',name:'Bisht — Ivory & Silver',ar:'البشت الفضي',desc:'A lighter ceremonial bisht in ivory with delicate silver threadwork along the border. Refined elegance for distinguished occasions.',material:'Lightweight Wool / Silver Thread',price:'QAR 1600',icon:'🥋',bg:'pt-6',badge:'Limited',sizes:['46','48','50','52','54','56'],cat:'bisht'},
+    {id:'q7',name:'Thobe Embroidery Set',ar:'طقم التطريز',desc:'The QATHEM Thobe paired with matching ghutra and a pocket square in coordinated fabric. Complete heritage look.',material:'Egyptian Cotton / Silk Blend',price:'QAR 980',icon:'✨',bg:'pt-5',badge:'Set',sizes:['46','48','50','52','54','56'],cat:'thobe'},
+    {id:'q8',name:'Prayer Beads — Sandalwood',ar:'مسبحة الصندل',desc:'Handstrung sandalwood prayer beads with a gold clasp engraved with the QATHEM mark. 33 beads.',material:'Sandalwood / 18k Gold Plating',price:'QAR 350',icon:'📿',bg:'pt-6',badge:'',sizes:['One Size'],cat:'accessories'},
+  ],
+  women: [
+    {id:'w1',name:'Signature Open Abaya',ar:'العباءة المفتوحة',desc:'Our iconic signature abaya in fluid crepe fabric with hand-embroidered cuffs featuring arabesque gold thread. Open-front silhouette that drapes with effortless grace.',material:'Crepe / Gold Thread Embroidery',price:'QAR 850',icon:'🖤',bg:'pt-7',badge:'Signature',sizes:['XS','S','M','L','XL'],cat:'abaya'},
+    {id:'w2',name:'Modern Closed Abaya',ar:'العباءة المغلقة',desc:'A sleek, structured closed abaya in Japanese scuba fabric. Minimal, contemporary, and deeply elegant. Side pockets. Available in Black and Midnight Navy.',material:'Japanese Scuba Fabric',price:'QAR 680',icon:'🖤',bg:'pt-8',badge:'',sizes:['XS','S','M','L','XL'],cat:'abaya'},
+    {id:'w3',name:'Embellished Occasion Abaya',ar:'عباءة المناسبات',desc:'Fully embellished abaya with Swarovski crystal arabesque pattern across the shoulders and cuffs. For Eid, weddings, and milestone celebrations.',material:'Chiffon / Swarovski Crystals',price:'QAR 1400',icon:'✨',bg:'pt-7',badge:'Luxury',sizes:['XS','S','M','L'],cat:'abaya'},
+    {id:'w4',name:'Gulf Maxi Dress',ar:'فستان ماكسي خليجي',desc:'A flowing maxi dress with subtle Arab geometric print, modest cut, and wide sleeves. Elegant enough for gatherings, comfortable enough for everyday.',material:'Satin-finish Georgette',price:'QAR 520',icon:'👗',bg:'pt-9',badge:'',sizes:['XS','S','M','L','XL'],cat:'modest'},
+    {id:'w5',name:'Modest Wide-Leg Set',ar:'طقم الأرجل الواسعة',desc:'Oversized modest blazer with matching wide-leg trousers featuring a subtle arabesque pattern. Power dressing meets Gulf heritage.',material:'Crepe Suiting',price:'QAR 750',icon:'👔',bg:'pt-8',badge:'New',sizes:['XS','S','M','L','XL'],cat:'modest'},
+    {id:'w6',name:'Arab-Fusion Kaftan Gown',ar:'قفطان خليجي',desc:'A kaftan-cut formal gown in silk-blend fabric with intricate Arabic embroidery along the neckline and hem. Ideal for Eid and special occasions.',material:'Silk Blend / Hand Embroidery',price:'QAR 1200',icon:'👑',bg:'pt-7',badge:'Occasion',sizes:['XS','S','M','L','XL'],cat:'occasion'},
+    {id:'w7',name:'Jalabiya Inspired Gown',ar:'جلابية العروس',desc:'A contemporary take on the traditional jalabiya — flowing silhouette, gold thread detailing, and a V-neck collar with traditional hand-stitching.',material:'Chiffon / Gold Thread',price:'QAR 980',icon:'🌸',bg:'pt-9',badge:'',sizes:['XS','S','M','L'],cat:'occasion'},
+    {id:'w8',name:'Pearl & Gold Shayla',ar:'شيلة اللؤلؤ',desc:'Luxurious shayla in soft chiffon with hand-placed pearl and gold bead border. The perfect complement to any QATHEM abaya.',material:'Chiffon / Pearl Beading',price:'QAR 280',icon:'🤍',bg:'pt-8',badge:'',sizes:['One Size'],cat:'accessories'},
+  ]
+};
+
+// ── RENDER PRODUCTS ──
+function renderGrid(gridId, data) {
+  const el = document.getElementById(gridId);
+  if (!el) return;
+  el.innerHTML = data.map(p => `
+    <div class="product-card" data-cat="${p.cat}" onclick="openModal('${p.id}')">
+      ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      <div class="product-thumb ${p.bg}">
+        <span class="pt-icon">${p.icon}</span>
+        <span class="pt-lbl">Tap to View</span>
+        <div class="product-hover-overlay"><button class="view-item-btn">View Item</button></div>
+      </div>
+      <div class="product-info">
+        <span class="product-name">${p.name}</span>
+        <span class="product-name-ar">${p.ar}</span>
+        <p class="product-desc">${p.desc.slice(0,80)}...</p>
+        <p class="product-price">${p.price}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderGrid('grid-international', PRODUCTS.international);
+renderGrid('grid-qatari', PRODUCTS.qatari);
+renderGrid('grid-women', PRODUCTS.women);
+
+// ── FILTER ──
+function filterProd(btn, cat) {
+  btn.closest('.products-filter').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = btn.closest('.products-section').querySelector('.products-grid');
+  grid.querySelectorAll('.product-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ── MODAL ──
+let allProducts = [...PRODUCTS.international, ...PRODUCTS.qatari, ...PRODUCTS.women];
+function openModal(id) {
+  const p = allProducts.find(x => x.id === id);
+  if (!p) return;
+  const bgMap = {pt1:'#0d1520',pt2:'#141008',pt3:'#100808',pt4:'#080d14',pt5:'#0e1408',pt6:'#140e08',pt7:'#0a0a14',pt8:'#100808',pt9:'#0e0814'};
+  const catLabel = {i:'International Collection',q:'Qatari Heritage',w:'Women & Abaya'}[id[0]] || 'QATHEM';
+  document.getElementById('modal-collection').textContent = catLabel;
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-title-ar').textContent = p.ar;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-material').textContent = p.material;
+  document.getElementById('modal-price').textContent = p.price;
+  document.getElementById('modal-icon').textContent = p.icon;
+  document.getElementById('modal-img').style.background = `linear-gradient(135deg,${bgMap[p.bg.replace('-','')] || '#111'},#0a0907)`;
+  const sizesEl = document.getElementById('modal-sizes');
+  sizesEl.innerHTML = p.sizes.map(s => `<span class="size-opt" onclick="selSize(this)">${s}</span>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function selSize(el) { el.closest('.sizes').querySelectorAll('.size-opt').forEach(s => s.classList.remove('sel')); el.classList.add('sel'); }
+function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) closeModalDirect(); }
+function closeModalDirect() { document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow = ''; }
+let cartCount = 0;
+function addToCart() {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  closeModalDirect();
+  showToast('Added to cart ✦');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── PAGES ──
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + name);
+  if (pg) { pg.classList.add('active'); }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initReveal();
+}
+
+// ── REVEAL ──
+function initReveal() {
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.on)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) el.classList.add('on');
+    });
+  }, 100);
+}
+window.addEventListener('scroll', initReveal);
+initReveal();
+
+// ══════════════════════════════════════════════
+// FULL SITE TRANSLATION SYSTEM
+// ══════════════════════════════════════════════
+let isAr = false;
+
+const T = {
+  // ── NAV ──
+  'nav-home':       {en:'Home', ar:'الرئيسية'},
+  'nav-international':{en:'International', ar:'دولي'},
+  'nav-qatari':     {en:'Qatari Heritage', ar:'التراث القطري'},
+  'nav-women':      {en:'Women & Abaya', ar:'عباءات ونسائي'},
+  'nav-about':      {en:'About', ar:'من نحن'},
+  'nav-contact':    {en:'Contact', ar:'تواصل معنا'},
+  // ── MOBILE MENU ──
+  'mob-home':       {en:'Home', ar:'الرئيسية'},
+  'mob-int':        {en:'International Collection', ar:'المجموعة الدولية'},
+  'mob-qat':        {en:'Qatari Heritage', ar:'التراث القطري'},
+  'mob-wom':        {en:'Women & Abaya', ar:'عباءات ونسائي'},
+  'mob-about':      {en:'About QATHEM', ar:'من نحن'},
+  'mob-contact':    {en:'Contact', ar:'تواصل معنا'},
+  // ── HERO ──
+  'hero-eyebrow':   {en:'Doha · Qatar · Est. 2024', ar:'الدوحة · قطر · تأسست 2024'},
+  'hero-tagline':   {en:'Where Heritage Meets the World', ar:'حيث يلتقي الإرث بالعالم'},
+  'hero-cta':       {en:'Explore Collections ›', ar:'استكشف المجموعات ›'},
+  'hero-scroll':    {en:'Scroll', ar:'مرر'},
+  // ── HOME COLLECTIONS SECTION ──
+  'home-coll-label':{en:'Our Collections', ar:'مجموعاتنا'},
+  'home-coll-title':{en:'Three Worlds.<br><em style="color:var(--gold)">One House.</em>', ar:'ثلاثة عوالم.<br><em style="color:var(--gold)">بيت واحد.</em>'},
+  'coll-num-1':     {en:'Collection 01', ar:'مجموعة ٠١'},
+  'coll-num-2':     {en:'Collection 02', ar:'مجموعة ٠٢'},
+  'coll-num-3':     {en:'Collection 03', ar:'مجموعة ٠٣'},
+  'coll1-label':    {en:'International', ar:'دولي'},
+  'coll1-title':    {en:'Global Cuts.<br>Arab Soul.', ar:'قصات عالمية.<br>روح عربية.'},
+  'coll1-desc':     {en:'Refined international fashion — shirts, suits and tailored pieces elevated with Arabic calligraphy and Islamic geometric prints.', ar:'أزياء عالمية راقية — قمصان وبدلات وقطع مُصمَّمة بنقوش عربية وإسلامية.'},
+  'coll1-enter':    {en:'Enter Collection ›', ar:'دخول المجموعة ›'},
+  'coll2-label':    {en:'Qatari Heritage', ar:'التراث القطري'},
+  'coll2-title':    {en:'The Pride<br>of Qatar.', ar:'فخر<br>قطر.'},
+  'coll2-desc':     {en:'Thobe, Ghutra, Agal & Bisht — traditional Qatari garments crafted with exceptional precision.', ar:'ثوب، غترة، عقال وبشت — ملابس قطرية تقليدية بتميز استثنائي.'},
+  'coll2-enter':    {en:'Enter Collection ›', ar:'دخول المجموعة ›'},
+  'coll3-label':    {en:'Women & Abaya', ar:'عباءات وأزياء نسائية'},
+  'coll3-title':    {en:'Elegance<br>Redefined.', ar:'أناقة<br>بلا حدود.'},
+  'coll3-desc':     {en:'Modern abayas, modest fashion and Arab-fusion occasion wear for the global Qatari woman.', ar:'عباءات عصرية وأزياء محتشمة للمرأة القطرية العالمية.'},
+  'coll3-enter':    {en:'Enter Collection ›', ar:'دخول المجموعة ›'},
+  // ── STORY SECTION ──
+  'story-label':    {en:'Our Story', ar:'قصتنا'},
+  'story-title':    {en:'Rooted in Qatar.<br>Dressed for the World.', ar:'متجذرون في قطر.<br>نرتدي للعالم.'},
+  'story-p':        {en:'QATHEM was born from a vision: that Qatari identity is not confined to tradition — it is a living, evolving force that speaks to the world. We weave the precision of Islamic art, the regal fabric of the Bisht, and the elegance of the Ghutra into silhouettes that walk the streets of Paris, Tokyo, and New York.', ar:'وُلد قاثم من رؤية: أن الهوية القطرية لا تقتصر على التراث — بل هي قوة حية متطورة تتحدث إلى العالم. نحن ننسج دقة الفن الإسلامي وبشت الملوك وأناقة الغترة في تصاميم تمشي في شوارع باريس وطوكيو ونيويورك.'},
+  'story-insta':    {en:'📷 @makimart.21 — Follow on Instagram', ar:'📷 @makimart.21 — تابعنا على إنستغرام'},
+  'story-img-lbl':  {en:'Brand Editorial', ar:'صورة العلامة'},
+  // ── MARQUEE ──
+  'marq-1':         {en:'New Arrivals', ar:'وصل حديثاً'},
+  'marq-2':         {en:'Thobe Collection 2025', ar:'مجموعة الثوب 2025'},
+  'marq-3':         {en:'Ramadan Edition', ar:'إصدار رمضان'},
+  'marq-4':         {en:'Arab Print Shirts & Suits', ar:'قمصان وبدلات بنقوش عربية'},
+  'marq-5':         {en:'Free Shipping Qatar', ar:'شحن مجاني داخل قطر'},
+  'marq-6':         {en:'Bisht — Limited Edition', ar:'البشت — إصدار محدود'},
+  // ── INT PAGE ──
+  'int-back':       {en:'← Back to Home', ar:'→ العودة للرئيسية'},
+  'int-coll-lbl':   {en:'Collection 01', ar:'مجموعة ٠١'},
+  'int-title-1':    {en:'Global Cuts.', ar:'قصات عالمية.'},
+  'int-title-2':    {en:'Arab Soul.', ar:'روح عربية.'},
+  'int-sub':        {en:'Refined international fashion — tailored shirts, luxury coats and suits elevated with Arabic calligraphy and Islamic geometric art.', ar:'أزياء عالمية راقية — قمصان وسترات ومعاطف فاخرة مزيّنة بالخط العربي والفن الإسلامي.'},
+  'int-f-all':      {en:'All', ar:'الكل'},
+  'int-f-shirts':   {en:'Shirts', ar:'قمصان'},
+  'int-f-jackets':  {en:'Jackets & Coats', ar:'جاكيتات ومعاطف'},
+  'int-f-trousers': {en:'Trousers', ar:'بناطيل'},
+  'int-f-suits':    {en:'Suits', ar:'بدلات'},
+  // ── QATARI PAGE ──
+  'qat-back':       {en:'← Back to Home', ar:'→ العودة للرئيسية'},
+  'qat-coll-lbl':   {en:'Collection 02', ar:'مجموعة ٠٢'},
+  'qat-title-1':    {en:'The Pride', ar:'فخر'},
+  'qat-title-2':    {en:'of Qatar.', ar:'قطر.'},
+  'qat-sub':        {en:'Traditional Qatari garments — Thobe, Ghutra, Agal, Bisht — crafted with the finest fabrics and contemporary tailoring precision.', ar:'الملابس القطرية التقليدية — ثوب، غترة، عقال، بشت — بأجود الأقمشة ودقة خياطة معاصرة.'},
+  'qat-f-all':      {en:'All', ar:'الكل'},
+  'qat-f-thobe':    {en:'Thobe', ar:'ثوب'},
+  'qat-f-ghutra':   {en:'Ghutra', ar:'غترة'},
+  'qat-f-bisht':    {en:'Bisht', ar:'بشت'},
+  'qat-f-acc':      {en:'Accessories', ar:'إكسسوارات'},
+  // ── WOMEN PAGE ──
+  'wom-back':       {en:'← Back to Home', ar:'→ العودة للرئيسية'},
+  'wom-coll-lbl':   {en:'Collection 03', ar:'مجموعة ٠٣'},
+  'wom-title-1':    {en:'Elegance', ar:'أناقة'},
+  'wom-title-2':    {en:'Redefined.', ar:'بلا حدود.'},
+  'wom-sub':        {en:'Modern abayas, modest fashion and Arab-fusion occasion wear designed for the world-traveling Qatari woman.', ar:'عباءات عصرية وأزياء محتشمة ومناسبات مصمَّمة للمرأة القطرية التي تتنقل حول العالم.'},
+  'wom-f-all':      {en:'All', ar:'الكل'},
+  'wom-f-abaya':    {en:'Abaya', ar:'عباءة'},
+  'wom-f-modest':   {en:'Modest Wear', ar:'ملابس محتشمة'},
+  'wom-f-occasion': {en:'Occasion Wear', ar:'ملابس مناسبات'},
+  'wom-f-acc':      {en:'Accessories', ar:'إكسسوارات'},
+  // ── ABOUT PAGE ──
+  'about-back':     {en:'← Back to Home', ar:'→ العودة للرئيسية'},
+  'about-lbl':      {en:'About', ar:'من نحن'},
+  'about-h1':       {en:'A Royal Fashion House Born in Doha', ar:'دار أزياء ملكية وُلدت في الدوحة'},
+  'about-p1':       {en:'QATHEM is not just a clothing brand — it is a cultural declaration. Founded in Doha, Qatar, with a singular mission: to celebrate the richness of Gulf identity while fearlessly engaging the global fashion conversation.', ar:'قاثم ليس مجرد علامة ملابس — بل هو إعلان ثقافي. تأسس في الدوحة، قطر، بمهمة واحدة: الاحتفاء بثراء الهوية الخليجية مع خوض الحوار العالمي في عالم الموضة.'},
+  'about-p2':       {en:'The name QATHEM — قاثم — carries the weight of ancient Arabian nobility. It is rare, powerful, and entirely our own. Like the brand it names, it stands apart.', ar:'اسم قاثم يحمل ثقل النبل العربي العريق. نادر، قوي، وهو لنا وحدنا. مثل العلامة التي يحملها، يقف متميزاً.'},
+  'about-h2':       {en:'The Vision', ar:'الرؤية'},
+  'about-p3':       {en:'We believe culture is the most powerful fabric of all. Every stitch we make is a bridge — between past and present, between East and West, between pride in heritage and ambition for the future. QATHEM is fashion for those who know exactly who they are and are bold about where they\'re going.', ar:'نؤمن بأن الثقافة هي أقوى نسيج على الإطلاق. كل غرزة نصنعها جسر — بين الماضي والحاضر، بين الشرق والغرب، بين الفخر بالإرث والطموح نحو المستقبل.'},
+  'about-p4':       {en:'From the geometric precision of Islamic art to the regal drape of the Bisht, from the elegance of the Ghutra to the global streets of Paris and Tokyo — QATHEM weaves these worlds together.', ar:'من دقة الفن الإسلامي الهندسي إلى جلال البشت، ومن أناقة الغترة إلى شوارع باريس وطوكيو — قاثم ينسج هذه العوالم معاً.'},
+  'about-h3':       {en:'Our Values', ar:'قيمنا'},
+  'val1-title':     {en:'Heritage', ar:'الإرث'},
+  'val1-desc':      {en:'Deep respect for Qatari and Gulf Arab traditions, expressed in every thread.', ar:'احترام عميق للتقاليد القطرية والخليجية، يتجلى في كل خيط.'},
+  'val2-title':     {en:'Global Vision', ar:'رؤية عالمية'},
+  'val2-desc':      {en:'Designs that speak to the world without losing their roots.', ar:'تصاميم تتحدث للعالم دون أن تفقد جذورها.'},
+  'val3-title':     {en:'Excellence', ar:'التميز'},
+  'val3-desc':      {en:'Uncompromising quality in fabric, craft, and detail.', ar:'جودة لا تساوم في القماش والحرفية والتفاصيل.'},
+  'val4-title':     {en:'Identity', ar:'الهوية'},
+  'val4-desc':      {en:'Proudly Qatari. Powerfully original. Always authentic.', ar:'فخور بقطريته. أصيل بقوة. دائماً حقيقي.'},
+  'about-insta-p':  {en:'Follow our journey on Instagram', ar:'تابع مسيرتنا على إنستغرام'},
+  // ── CONTACT PAGE ──
+  'contact-back':   {en:'← Back to Home', ar:'→ العودة للرئيسية'},
+  'contact-lbl':    {en:'Get In Touch', ar:'تواصل معنا'},
+  'contact-title':  {en:'Contact <em style="color:var(--gold);font-style:italic;">QATHEM</em>', ar:'تواصل مع <em style="color:var(--gold);font-style:italic;">قاثم</em>'},
+  'contact-h3':     {en:'Let\'s Connect', ar:'لنتواصل'},
+  'contact-p':      {en:'Whether you\'re looking to place an order, enquire about a custom piece, or explore a collaboration — we would love to hear from you.', ar:'سواء كنت تريد تقديم طلب، الاستفسار عن قطعة مخصصة، أو استكشاف تعاون — يسعدنا التواصل معك.'},
+  'ci-insta-lbl':   {en:'Instagram', ar:'إنستغرام'},
+  'ci-wa-lbl':      {en:'WhatsApp', ar:'واتساب'},
+  'ci-wa-val':      {en:'+974 — Available on request', ar:'+974 — متاح عند الطلب'},
+  'ci-email-lbl':   {en:'Email', ar:'البريد الإلكتروني'},
+  'ci-loc-lbl':     {en:'Location', ar:'الموقع'},
+  'ci-loc-val':     {en:'Doha, Qatar', ar:'الدوحة، قطر'},
+  'ci-web-lbl':     {en:'Website', ar:'الموقع الإلكتروني'},
+  'form-h3':        {en:'Send a Message', ar:'أرسل رسالة'},
+  'form-name-lbl':  {en:'Your Name', ar:'اسمك'},
+  'form-name-ph':   {en:'Full name', ar:'الاسم الكامل'},
+  'form-contact-lbl':{en:'Email or WhatsApp', ar:'البريد أو واتساب'},
+  'form-contact-ph':{en:'Email or phone number', ar:'البريد الإلكتروني أو رقم الهاتف'},
+  'form-type-lbl':  {en:'Enquiry Type', ar:'نوع الاستفسار'},
+  'form-opt1':      {en:'Order Enquiry', ar:'استفسار طلب'},
+  'form-opt2':      {en:'Custom Piece', ar:'قطعة مخصصة'},
+  'form-opt3':      {en:'Wholesale', ar:'بيع بالجملة'},
+  'form-opt4':      {en:'Collaboration', ar:'تعاون'},
+  'form-opt5':      {en:'Other', ar:'أخرى'},
+  'form-msg-lbl':   {en:'Message', ar:'الرسالة'},
+  'form-msg-ph':    {en:'Tell us what you\'re looking for...', ar:'أخبرنا عما تبحث عنه...'},
+  'form-submit':    {en:'Send Message', ar:'إرسال الرسالة'},
+  // ── MODAL ──
+  'modal-img-lbl':  {en:'Product Image', ar:'صورة المنتج'},
+  'modal-mat-lbl':  {en:'Material', ar:'المادة'},
+  'modal-origin-lbl':{en:'Origin', ar:'المنشأ'},
+  'modal-origin-val':{en:'Doha, Qatar', ar:'الدوحة، قطر'},
+  'modal-avail-lbl':{en:'Availability', ar:'التوفر'},
+  'modal-avail-val':{en:'In Stock', ar:'متوفر'},
+  'modal-size-lbl': {en:'Select Size', ar:'اختر المقاس'},
+  'modal-add-btn':  {en:'Add to Cart', ar:'أضف إلى السلة'},
+  'modal-wish-btn': {en:'♡', ar:'♡'},
+  'modal-contact-btn':{en:'Enquire via WhatsApp / Email', ar:'استفسر عبر واتساب / البريد'},
+  'modal-cat-int':  {en:'International Collection', ar:'المجموعة الدولية'},
+  'modal-cat-qat':  {en:'Qatari Heritage', ar:'التراث القطري'},
+  'modal-cat-wom':  {en:'Women & Abaya', ar:'عباءات ونسائي'},
+  // ── PRODUCT CARD ──
+  'prod-tap':       {en:'Tap to View', ar:'اضغط للعرض'},
+  'prod-view-btn':  {en:'View Item', ar:'عرض المنتج'},
+  // ── FOOTER ──
+  'footer-tagline': {en:'Where Heritage Meets the World.\nحيث يلتقي الإرث بالعالم', ar:'حيث يلتقي الإرث بالعالم.\nWhere Heritage Meets the World'},
+  'footer-coll-h':  {en:'Collections', ar:'المجموعات'},
+  'footer-int':     {en:'International', ar:'دولي'},
+  'footer-qat':     {en:'Qatari Heritage', ar:'التراث القطري'},
+  'footer-wom':     {en:'Women & Abaya', ar:'عباءات ونسائي'},
+  'footer-brand-h': {en:'Brand', ar:'العلامة'},
+  'footer-about':   {en:'About QATHEM', ar:'من نحن'},
+  'footer-insta':   {en:'Instagram', ar:'إنستغرام'},
+  'footer-contact': {en:'Contact', ar:'تواصل'},
+  'footer-info-h':  {en:'Info', ar:'معلومات'},
+  'footer-privacy': {en:'Privacy Policy', ar:'سياسة الخصوصية'},
+  'footer-shipping':{en:'Shipping Info', ar:'معلومات الشحن'},
+  'footer-size':    {en:'Size Guide', ar:'دليل المقاسات'},
+  'footer-returns': {en:'Returns', ar:'المرتجعات'},
+  'footer-copy':    {en:'© 2025 QATHEM — قاثم. All rights reserved. Doha, Qatar.', ar:'© 2025 قاثم — QATHEM. جميع الحقوق محفوظة. الدوحة، قطر.'},
+  'footer-slogan':  {en:'Designed for the proud & the bold.', ar:'مصمَّم للفخور والجريء.'},
+  // ── TOAST ──
+  'toast-cart':     {en:'Added to cart ✦', ar:'تمت الإضافة إلى السلة ✦'},
+  'toast-form':     {en:'Message sent! We will contact you soon ✦', ar:'تم الإرسال! سنتواصل معك قريباً ✦'},
+};
+
+function t(key) {
+  if (!T[key]) return '';
+  return isAr ? T[key].ar : T[key].en;
+}
+
+function applyTranslation() {
+  const lang = isAr ? 'ar' : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.getElementById('langbtn').textContent = isAr ? 'English' : 'عربي';
+
+  // Helper to set inner HTML safely
+  const set = (id, key, attr) => {
+    const el = document.getElementById(id);
+    if (el) { attr ? el.setAttribute(attr, t(key)) : (el.innerHTML = t(key)); }
+  };
+  const setAll = (cls, key) => document.querySelectorAll('.'+cls).forEach(el => { el.innerHTML = t(key); });
+  const setQ = (sel, key) => { const el = document.querySelector(sel); if(el) el.innerHTML = t(key); };
+
+  // ── NAV ──
+  set('nav-home','nav-home'); set('nav-international','nav-international');
+  set('nav-qatari','nav-qatari'); set('nav-women','nav-women');
+  set('nav-about','nav-about'); set('nav-contact','nav-contact');
+
+  // ── MOBILE MENU ──
+  const mobLinks = document.querySelectorAll('#mobile-menu ul li a');
+  const mobKeys = ['mob-home','mob-int','mob-qat','mob-wom','mob-about','mob-contact'];
+  mobLinks.forEach((el,i) => { if(mobKeys[i]) el.innerHTML = t(mobKeys[i]); });
+
+  // ── HERO ──
+  set('hero-eyebrow-el','hero-eyebrow');
+  set('hero-tagline-el','hero-tagline');
+  set('hero-cta-el','hero-cta');
+  set('hero-scroll-el','hero-scroll');
+
+  // ── HOME COLLECTIONS ──
+  set('home-coll-label-el','home-coll-label');
+  set('home-coll-title-el','home-coll-title');
+  set('coll-num-1-el','coll-num-1'); set('coll-num-2-el','coll-num-2'); set('coll-num-3-el','coll-num-3');
+  set('coll1-label-el','coll1-label'); set('coll1-title-el','coll1-title');
+  set('coll1-desc-el','coll1-desc'); set('coll1-enter-el','coll1-enter');
+  set('coll2-label-el','coll2-label'); set('coll2-title-el','coll2-title');
+  set('coll2-desc-el','coll2-desc'); set('coll2-enter-el','coll2-enter');
+  set('coll3-label-el','coll3-label'); set('coll3-title-el','coll3-title');
+  set('coll3-desc-el','coll3-desc'); set('coll3-enter-el','coll3-enter');
+
+  // ── STORY ──
+  set('story-label-el','story-label'); set('story-title-el','story-title');
+  set('story-p-el','story-p'); set('story-insta-el','story-insta');
+  set('story-img-lbl-el','story-img-lbl');
+
+  // ── MARQUEE ──
+  ['1','2','3','4','5','6'].forEach(n => {
+    ['a','b'].forEach(ab => { const el = document.getElementById('marq-'+n+'-'+ab); if(el) el.innerHTML = t('marq-'+n); });
+  });
+
+  // ── INTERNATIONAL PAGE ──
+  set('int-back-el','int-back'); set('int-coll-lbl-el','int-coll-lbl');
+  set('int-title-1-el','int-title-1'); set('int-title-2-el','int-title-2');
+  set('int-sub-el','int-sub');
+  set('int-f-all-el','int-f-all'); set('int-f-shirts-el','int-f-shirts');
+  set('int-f-jackets-el','int-f-jackets'); set('int-f-trousers-el','int-f-trousers');
+  set('int-f-suits-el','int-f-suits');
+
+  // ── QATARI PAGE ──
+  set('qat-back-el','qat-back'); set('qat-coll-lbl-el','qat-coll-lbl');
+  set('qat-title-1-el','qat-title-1'); set('qat-title-2-el','qat-title-2');
+  set('qat-sub-el','qat-sub');
+  set('qat-f-all-el','qat-f-all'); set('qat-f-thobe-el','qat-f-thobe');
+  set('qat-f-ghutra-el','qat-f-ghutra'); set('qat-f-bisht-el','qat-f-bisht');
+  set('qat-f-acc-el','qat-f-acc');
+
+  // ── WOMEN PAGE ──
+  set('wom-back-el','wom-back'); set('wom-coll-lbl-el','wom-coll-lbl');
+  set('wom-title-1-el','wom-title-1'); set('wom-title-2-el','wom-title-2');
+  set('wom-sub-el','wom-sub');
+  set('wom-f-all-el','wom-f-all'); set('wom-f-abaya-el','wom-f-abaya');
+  set('wom-f-modest-el','wom-f-modest'); set('wom-f-occasion-el','wom-f-occasion');
+  set('wom-f-acc-el','wom-f-acc');
+
+  // ── ABOUT PAGE ──
+  set('about-back-el','about-back'); set('about-lbl-el','about-lbl');
+  set('about-h1-el','about-h1'); set('about-p1-el','about-p1'); set('about-p2-el','about-p2');
+  set('about-h2-el','about-h2'); set('about-p3-el','about-p3'); set('about-p4-el','about-p4');
+  set('about-h3-el','about-h3');
+  set('val1-title-el','val1-title'); set('val1-desc-el','val1-desc');
+  set('val2-title-el','val2-title'); set('val2-desc-el','val2-desc');
+  set('val3-title-el','val3-title'); set('val3-desc-el','val3-desc');
+  set('val4-title-el','val4-title'); set('val4-desc-el','val4-desc');
+  set('about-insta-p-el','about-insta-p');
+
+  // ── CONTACT PAGE ──
+  set('contact-back-el','contact-back'); set('contact-lbl-el','contact-lbl');
+  set('contact-title-el','contact-title'); set('contact-h3-el','contact-h3');
+  set('contact-p-el','contact-p');
+  set('ci-insta-lbl-el','ci-insta-lbl'); set('ci-wa-lbl-el','ci-wa-lbl');
+  set('ci-wa-val-el','ci-wa-val'); set('ci-email-lbl-el','ci-email-lbl');
+  set('ci-loc-lbl-el','ci-loc-lbl'); set('ci-loc-val-el','ci-loc-val');
+  set('ci-web-lbl-el','ci-web-lbl');
+  set('form-h3-el','form-h3'); set('form-name-lbl-el','form-name-lbl');
+  set('form-name-inp-el','form-name-ph','placeholder');
+  set('form-contact-lbl-el','form-contact-lbl');
+  set('form-contact-inp-el','form-contact-ph','placeholder');
+  set('form-type-lbl-el','form-type-lbl');
+  const opts = document.querySelectorAll('#form-select-el option');
+  ['form-opt1','form-opt2','form-opt3','form-opt4','form-opt5'].forEach((k,i) => { if(opts[i]) opts[i].textContent = t(k); });
+  set('form-msg-lbl-el','form-msg-lbl');
+  set('form-msg-ta-el','form-msg-ph','placeholder');
+  set('form-submit-el','form-submit');
+
+  // ── MODAL ──
+  set('modal-img-lbl','modal-img-lbl');
+  const matLabel = document.querySelector('#modal-box .modal-detail-row:nth-child(1) .modal-detail-label');
+  const originLabel = document.querySelector('#modal-box .modal-detail-row:nth-child(2) .modal-detail-label');
+  const originVal = document.querySelector('#modal-box .modal-detail-row:nth-child(2) .modal-detail-val');
+  const availLabel = document.querySelector('#modal-box .modal-detail-row:nth-child(3) .modal-detail-label');
+  const availVal = document.getElementById('modal-avail');
+  if(matLabel) matLabel.innerHTML = t('modal-mat-lbl');
+  if(originLabel) originLabel.innerHTML = t('modal-origin-lbl');
+  if(originVal) originVal.innerHTML = t('modal-origin-val');
+  if(availLabel) availLabel.innerHTML = t('modal-avail-lbl');
+  if(availVal) availVal.innerHTML = t('modal-avail-val');
+  set('modal-size-lbl-el','modal-size-lbl');
+  set('modal-add-btn-el','modal-add-btn');
+  set('modal-contact-btn-el','modal-contact-btn');
+
+  // ── PRODUCT CARDS (re-render) ──
+  renderGrid('grid-international', PRODUCTS.international);
+  renderGrid('grid-qatari', PRODUCTS.qatari);
+  renderGrid('grid-women', PRODUCTS.women);
+
+  // ── FOOTER ──
+  set('footer-tagline-el','footer-tagline');
+  set('footer-coll-h-el','footer-coll-h'); set('footer-int-el','footer-int');
+  set('footer-qat-el','footer-qat'); set('footer-wom-el','footer-wom');
+  set('footer-brand-h-el','footer-brand-h'); set('footer-about-el','footer-about');
+  set('footer-insta-el','footer-insta'); set('footer-contact-el','footer-contact');
+  set('footer-info-h-el','footer-info-h'); set('footer-privacy-el','footer-privacy');
+  set('footer-shipping-el','footer-shipping'); set('footer-size-el','footer-size');
+  set('footer-returns-el','footer-returns');
+  set('footer-copy-el','footer-copy'); set('footer-slogan-el','footer-slogan');
+}
+
+function toggleLang() {
+  isAr = !isAr;
+  applyTranslation();
+  showToast(isAr ? t('toast-cart').replace('السلة','العربية').replace('الإضافة إلى','التغيير إلى') : 'Switched to English ✦');
+  // actually just show a clean toast
+  showToast(isAr ? '✦ تم التغيير إلى العربية' : '✦ Switched to English');
+}
+
+// ── MOBILE MENU ──
+function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
+
+// ── FORM ──
+function submitForm() { showToast('Message sent! We will contact you soon ✦'); }
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('loader').classList.add('hide'); }, 1400);
+});
+
+// ── KEYBOARD ESC ──
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+</script>
+</body>
+</html>
